@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>The United Kingdom in World Trade</title>
+<meta name="description" content="A team country study of the United Kingdom's trade and the effects of Brexit.">
+<script>try{var t=localStorage.getItem('uk-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="mast"><div class="wrap">
+<a class="brand" href="index.html">The United Kingdom in World Trade</a>
+<div class="mast-r"><span class="course">International Economics country study: team project</span>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"><span class="ti" aria-hidden="true"></span><span class="tlab">Dark mode</span></button></div>
+</div></header>
+<nav class="sections" aria-label="Sections"><ol class="wrap"><li><a href="index.html" aria-current="page"><b>1</b>Country profile</a></li><li><a href="section-2.html"><b>2</b>Economy &amp; institutions</a></li><li><a href="section-3.html"><b>3</b>Openness &amp; trade patterns</a></li><li><a href="section-4.html"><b>4</b>Comparative advantage</a></li><li><a href="section-5.html"><b>5</b>Global value chains</a></li><li><a href="section-6.html"><b>6</b>Foreign direct investment</a></li><li><a href="section-7.html"><b>7</b>Trade policy</a></li><li><a href="section-8.html"><b>8</b>Brexit case study</a></li></ol></nav>
+<style>
+.mapwrap{max-width:var(--wide);margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-block:clamp(28px,4vw,48px) 64px}
+.mapwrap h1{font-size:clamp(28px,3.2vw,38px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;font-weight:600;max-width:30ch}
+.mapwrap .lede{max-width:66ch}
+.ctrls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:20px 0 14px;font-family:Inter,system-ui,sans-serif}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule)}
+.seg button{font:500 14px/1 Inter,system-ui,sans-serif;padding:11px 13px;border:0;background:var(--bg);color:var(--soft);cursor:pointer;min-height:40px}
+.seg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.seg button:focus-visible,.reset:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.reset{font:500 13px Inter,system-ui,sans-serif;background:none;border:1px solid var(--rule);color:var(--soft);padding:9px 12px;cursor:pointer;min-height:40px}
+.mapgrid{display:grid;gap:20px}
+@media(min-width:980px){.mapgrid{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}}
+.mapbox{position:relative;border:1px solid var(--rule);background:color-mix(in srgb,var(--accent) 4%,var(--bg));min-height:340px}
+.mapbox svg{display:block;width:100%;height:auto;touch-action:none}
+.cty{stroke:var(--bg);stroke-width:.6px;vector-effect:non-scaling-stroke;cursor:pointer}
+.cty.nodata{fill:color-mix(in srgb,var(--soft) 22%,var(--bg))}
+.cty.hl{stroke:var(--ink);stroke-width:1.8px}
+.cap{stroke:var(--bg);stroke-width:1px;vector-effect:non-scaling-stroke}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin:10px 0 0;font:13px/1.3 Inter,system-ui,sans-serif;color:var(--soft)}
+.legend .lt{margin-right:10px;color:var(--ink);font-weight:600}
+.legend i{display:inline-block;width:100%;height:12px}
+.legend .tk{min-width:48px}
+.legend .tk{display:flex;flex-direction:column;align-items:flex-start}
+.legend .tk span{font-size:12px;margin-top:3px;white-space:nowrap}
+.side{display:flex;flex-direction:column;gap:16px}
+.info{border:1px solid var(--rule);padding:16px 18px;font-family:Inter,system-ui,sans-serif;min-height:150px}
+.info h3{font:600 22px/1.2 Spectral,Georgia,serif;margin:0 0 2px}
+.info .eu{font-size:13px;color:var(--soft);margin:0 0 10px}
+.info dl{display:grid;grid-template-columns:auto auto;gap:4px 16px;margin:0;font-size:14px}
+.info dt{color:var(--soft)}
+.info dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+.info .hint{font-size:14px;color:var(--soft);margin:0}
+.info .flag{font-size:13px;color:var(--red);margin:10px 0 0}
+.sc{border:1px solid var(--rule);padding:12px 12px 6px;font-family:Inter,system-ui,sans-serif}
+.sc h4{font-size:14px;margin:0 0 2px}
+.sc p{font-size:12px;color:var(--soft);margin:0 0 4px}
+.sc svg{display:block;width:100%;height:auto}
+.sc text{font-size:11px;fill:var(--soft)}
+.sc .lab{font-size:11px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px}
+.dot{stroke:var(--bg);stroke-width:1px;cursor:pointer}
+.dot.hl{stroke:var(--ink);stroke-width:2px}
+.findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);margin:28px 0 0}
+.findings div{background:var(--bg);padding:14px 16px;font:14px/1.4 Inter,system-ui,sans-serif}
+.findings strong{display:block;font-size:28px;line-height:1.1;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums;margin-bottom:4px}
+.findings .r strong{color:var(--red)}
+.notes{max-width:var(--read);margin-top:8px}
+.notes-d{margin-top:4px}
+.notes h2:first-child{margin-top:8px}
+.notes h2{font-size:24px;margin:32px 0 10px;font-weight:600}
+.notes p,.notes li{font-size:17px}
+details.data{margin-top:28px;font-family:Inter,system-ui,sans-serif}
+details.data summary{cursor:pointer;font-weight:600;font-size:15px;padding:10px 0}
+details.data th{cursor:pointer;white-space:nowrap}
+details.data th[aria-sort]::after{content:" \2195";color:var(--soft)}
+.tbl-scroll{overflow-x:auto;max-height:520px;overflow-y:auto;border:1px solid var(--rule)}
+.tbl-scroll thead th{position:sticky;top:0;background:var(--bg)}
+.loading{position:absolute;inset:0;display:grid;place-items:center;font:14px Inter,system-ui,sans-serif;color:var(--soft)}
+</style>
+<main>
+
+
+<section class="mapwrap" id="map">
+<p class="kicker">Interactive map</p>
+<h1>Trade costs with EU partners rose more than twice as fast as with the rest of the world</h1>
+<p class="lede">Novy trade-cost index for UK goods trade with each partner, 2015 and 2024, set against distance and driving time from London. Hover or tap a country to see its numbers; switch the measure to compare cost, distance and travel time.</p>
+
+
+<div class="ctrls">
+<div class="seg" role="group" aria-label="Measure" id="metric">
+<button data-m="t24" aria-pressed="true">Trade cost 2024</button><button data-m="t15" aria-pressed="false">Trade cost 2015</button><button data-m="chg" aria-pressed="false">Change</button><button data-m="min" aria-pressed="false">Drive time</button><button data-m="dist" aria-pressed="false">Distance</button>
+</div>
+<div class="seg" role="group" aria-label="View" id="view">
+<button data-v="europe" aria-pressed="true">Europe</button><button data-v="world" aria-pressed="false">World</button>
+</div>
+<button class="reset" id="reset" type="button">Reset zoom</button>
+</div>
+
+<div class="mapgrid">
+<div>
+<div class="mapbox" id="mapbox"><div class="loading" id="loading">Loading map data&hellip;</div></div>
+<div class="legend" id="legend"></div>
+</div>
+<div class="side">
+<div class="info" id="info"><p class="hint">Hover over or tap a country. Click to pin it; click again to unpin.</p></div>
+<div class="sc"><h4 id="sc-title">Trade cost 2024 vs driving time from London</h4><p>European partners with a road route. Blue: EU members; grey: non-EU.</p><svg id="scatter" viewBox="0 0 360 260" role="img" aria-label="Scatter of trade cost against driving time"></svg></div>
+</div>
+</div>
+
+<div class="findings">
+<div class="r"><strong>+9.4 pts</strong>Trade-weighted change in &tau; with the 26 EU partners, 2015&ndash;2024</div>
+<div><strong>+3.6 pts</strong>Trade-weighted change in &tau; with non-EU partners over the same years</div>
+<div class="r"><strong>25 of 26</strong>EU partners became costlier to trade with; Slovakia is the exception</div>
+<div><strong>0.59</strong>Rank correlation between &tau; in 2024 and driving time across 37 European partners</div>
+</div>
+
+<details class="data"><summary>Show the data (all partners)</summary>
+<div class="tbl-scroll"><table id="tbl"><thead><tr>
+<th data-k="name" aria-sort="none">Country</th><th data-k="eu" aria-sort="none">EU</th><th class="n" data-k="t15" aria-sort="none">&tau; 2015 (%)</th><th class="n" data-k="t24" aria-sort="none">&tau; 2024 (%)</th><th class="n" data-k="chg" aria-sort="none">Change (pts)</th><th class="n" data-k="min" aria-sort="none">Drive time</th><th class="n" data-k="dist" aria-sort="none">Distance (km)</th><th class="n" data-k="tr" aria-sort="none">UK trade 2024 ($bn)</th>
+</tr></thead><tbody></tbody></table></div>
+<p class="src">Download: <a href="data/trade_cost_map.csv">trade_cost_map.csv</a></p>
+</details>
+
+<details class="data notes-d"><summary>How the trade-cost index is built, and caveats</summary>
+<div class="notes">
+<h2>How the trade-cost index is built</h2>
+<p class="eq">&tau;<sub>UK,j</sub> <span class="up">=</span> <span class="up">(</span>X<sub>UK,UK</sub> X<sub>jj</sub> <span class="up">/</span> X<sub>UK,j</sub> X<sub>j,UK</sub><span class="up">)</span><sup>1/2(&sigma;&minus;1)</sup> <span class="up">&minus; 1</span></p>
+<p>Following Novy (2013), &tau; measures how much harder it is for the UK and partner <em>j</em> to trade with each other than within their own borders, expressed as a tariff equivalent. It captures every barrier at once (distance, tariffs, customs and regulatory checks, language) and averages the two directions of trade. Bilateral flows X<sub>UK,j</sub> and X<sub>j,UK</sub> are UK goods exports to and imports from <em>j</em> (CEPII BACI). We set &sigma; = 8; with &sigma; = 5 the levels are much higher, but the ranking of partners is identical.</p>
+<p>Internal trade X<sub>ii</sub> is approximated as GDP minus merchandise exports (World Bank WDI). The more common proxy, GDP minus total exports of goods and services, turns negative for re-export hubs and countries whose gross exports exceed GDP, including Belgium, the Netherlands, Ireland, Luxembourg and Malta, so it cannot be used for the UK's closest partners. Even the goods-only proxy is negative for Slovenia in 2024, so Slovenia has no 2024 value.</p>
+<h2>Reading the map</h2>
+<ul>
+<li><strong>Compare changes, not levels.</strong> The UK's own internal-trade term enters every pair, so growth in UK GDP shifts every &tau; upward. The informative comparison is how much &tau; rose with EU partners relative to non-EU partners.</li>
+<li><strong>Levels for entrep&ocirc;ts look low.</strong> Belgium and the Netherlands appear unusually cheap to trade with partly because goods passing through Antwerp and Rotterdam are recorded as their trade, the &ldquo;Rotterdam effect&rdquo; noted in Section 3.</li>
+<li><strong>Descriptive only.</strong> Non-EU trade costs were also affected by COVID, the 2022 energy shock and other policy changes, so the EU&ndash;non-EU gap is consistent with Brexit raising trade costs but does not isolate its effect.</li>
+<li><strong>Driving times</strong> are free-flow road times from central London to each capital, including the Channel crossing and ferries where the map data has them, with no traffic or waiting time. The Paris value (12 hours for 620 km) looks wrong and is left out of the scatter until it is re-checked. Iceland has no road route.</li>
+</ul>
+<p class="src">Sources: CEPII BACI (HS92, V202601); World Bank World Development Indicators; CEPII Gravity database (V202211), distance between most populated cities; driving times from OSRM using OpenStreetMap data; country boundaries from Natural Earth via world-atlas. Novy, D. (2013). &ldquo;Gravity Redux: Measuring International Trade Costs with Panel Data.&rdquo; <em>Economic Inquiry</em> 51(1), 101&ndash;121.</p>
+</div>
+</details>
+</section>
+<section class="band profile" id="profile"><div class="wrap">
+<p class="kicker">Section 1 &middot; Country profile</p>
+<h2 class="pf-title">A rich, open island economy whose largest market is across the Channel</h2>
+<p class="lede pf-lede">The United Kingdom is the world&rsquo;s fifth-largest economy, a services exporter with very high human development, and since 2021 a trading nation outside the European Union for the first time in almost fifty years. This profile sets out the geography, people, institutions and history that shape its trade.</p>
+
+<dl class="facts">
+<div><dt>Capital</dt><dd>London</dd></div>
+<div><dt>Population, mid-2025</dt><dd>69.5 million</dd></div>
+<div><dt>Area</dt><dd>243,610 km&sup2;</dd></div>
+<div><dt>GDP, 2025</dt><dd>$4.0 trillion</dd><small>5th largest</small></div>
+<div><dt>GDP per head, 2024</dt><dd>$53,300</dd></div>
+<div><dt>Human Development Index, 2025</dt><dd>0.948</dd><small>ranked 15th</small></div>
+<div><dt>Life expectancy, 2023</dt><dd>81.2 years</dd></div>
+<div><dt>Currency</dt><dd>Pound sterling</dd></div>
+</dl>
+
+<div class="pf-cols">
+<div>
+<h3 id="geography">Geography</h3>
+<p>The UK occupies the island of Great Britain, the north-east of the island of Ireland and many smaller islands off the north-west coast of continental Europe, a total area of 243,610 km&sup2;. Its only land border is with Ireland, an EU member, which is why Northern Ireland became the hardest part of the Brexit settlement (<a href="section-8.html#timeline">Section 8</a>). England is linked to France by the Channel Tunnel, opened in 1994, and the short Dover&ndash;Calais crossing carries much of the roll-on, roll-off lorry traffic with the continent. Almost all other goods trade passes through sea ports, so border procedures at a handful of crossings matter a great deal for trade costs.</p>
+<p>North Sea oil and gas made the UK a significant energy producer from the late 1970s; as output declined it became a net energy importer again in the early 2000s, which shows up in the rising share of fuels in its imports (<a href="section-3.html#composition">Section 3</a>). Its time zone, between the Asian and American trading days, is one of the reasons often given for London&rsquo;s growth as a global financial centre.</p>
+</div>
+<div>
+<h3 id="people">People</h3>
+<p>The UK had 69.5 million residents in mid-2025, according to the Office for National Statistics: 58.8 million in England (85%), 5.5 million in Scotland, 3.2 million in Wales and 1.9 million in Northern Ireland. The population grew by 6.4% between 2015 and 2024, and 83% of it lives in urban areas. English is the main language, a link to the distant English-speaking and Commonwealth markets that sit above the gravity line in <a href="section-3.html#gravity">Section 3</a>.</p>
+<h3 id="politics">Political system</h3>
+<p>The UK is a constitutional monarchy and parliamentary democracy with a largely uncodified constitution. King Charles III is head of state. The government is led by the prime minister who commands a majority in the House of Commons, whose 650 members are elected by first-past-the-post; the appointed House of Lords acts as a revising chamber. Andy Burnham (Labour) became prime minister on 20 July 2026 after Keir Starmer resigned, the seventh prime minister in a decade.</p>
+<p>Since 1999, Scotland, Wales and Northern Ireland have had devolved parliaments or assemblies responsible for areas such as health and education. International trade, however, is reserved to the UK government in Westminster, so the trade agreements described in <a href="section-7.html">Section 7</a> are negotiated for the UK as a whole.</p>
+</div>
+</div>
+
+<h3 id="history">Historical trajectory: from free trade to the EU and back out</h3>
+<figure class="eras-fig">
+<p class="cap"><b>Figure 1.3</b> Eras of British trade policy, drawn to time scale</p>
+<div class="eras" role="img" aria-label="Timeline of British trade policy eras from the Industrial Revolution to the post-Brexit period"><span class="era e1" style="left:3.61%;width:28.88%"><em>Industrial Revolution</em></span><span class="era e2" style="left:34.66%;width:31.05%"><em>Free trade</em></span><span class="era e3" style="left:65.70%;width:5.42%"><em>Imperial preference</em></span><span class="era e4" style="left:71.12%;width:9.39%"><em>GATT &amp; EFTA</em></span><span class="era e5" style="left:80.51%;width:16.97%"><em>EEC / EU member</em></span><span class="era e6" style="left:97.83%;width:2.17%"><em>Post-Brexit</em></span></div>
+<div class="eras-ticks"><span class="tick" style="left:0.00%">1750</span><span class="tick" style="left:18.05%">1800</span><span class="tick" style="left:36.10%">1850</span><span class="tick" style="left:54.15%">1900</span><span class="tick" style="left:72.20%">1950</span><span class="tick" style="left:90.25%">2000</span></div>
+<ul class="eras-key"><li><i class="e1"></i>Industrial Revolution <span>1760&ndash;1840</span></li><li><i class="e2"></i>Free trade <span>1846&ndash;1932</span></li><li><i class="e3"></i>Imperial preference <span>1932&ndash;1947</span></li><li><i class="e4"></i>GATT &amp; EFTA <span>1947&ndash;1973</span></li><li><i class="e5"></i>EEC / EU member <span>1973&ndash;2020</span></li><li><i class="e6"></i>Post-Brexit <span>2021&ndash;</span></li></ul>
+<ol class="milestones"><li><time>1846</time>Corn Laws repealed</li><li><time>1860</time>Cobden&ndash;Chevalier treaty with France</li><li><time>1932</time>Import Duties Act and Ottawa agreements</li><li><time>1947</time>Founding member of the GATT</li><li><time>1960</time>Founding member of EFTA</li><li><time>1973</time>Joins the EEC</li><li><time>1975</time>Referendum confirms membership</li><li><time>1993</time>Single market completed</li><li><time>2016</time>Referendum: 51.9% vote to leave</li><li><time>2021</time>Trade and Cooperation Agreement</li><li><time>2024</time>Joins the CPTPP</li></ol>
+</figure>
+<div class="pf-cols">
+<div>
+<p>Britain was the first country to industrialise, and by the mid-nineteenth century it was the &ldquo;workshop of the world&rdquo;, importing raw materials and food and exporting manufactures. The repeal of the Corn Laws in 1846 began a long period of unilateral free trade, extended by treaties such as the 1860 Cobden&ndash;Chevalier agreement with France, while the empire gave British firms privileged access to markets on every continent.</p>
+<p>The Great Depression ended that era. The Import Duties Act and the Ottawa agreements of 1932 introduced general tariffs with preferences for the empire. After 1945 the UK helped found the GATT in 1947 and the European Free Trade Association in 1960, but trade steadily shifted from the Commonwealth towards its faster-growing European neighbours.</p>
+</div>
+<div>
+<p>The UK joined the European Economic Community on 1 January 1973, confirmed membership in a 1975 referendum, and was a leading advocate of the single market completed in 1993, while staying outside the euro. Over the same decades manufacturing shrank and services, especially finance after the City&rsquo;s 1986 &ldquo;Big Bang&rdquo; deregulation, became the economy&rsquo;s main exports.</p>
+<p>In the 2016 referendum, 51.9% voted to leave the EU. The UK left on 31 January 2020, and since 1 January 2021 its trade with the EU has run under the Trade and Cooperation Agreement. It now sets its own tariffs and, in December 2024, joined the CPTPP, the trans-Pacific trade agreement.</p>
+</div>
+</div>
+
+<h3 id="development">Human development</h3>
+<p class="pf-intro">The UK ranks 15th in the world on the UN&rsquo;s Human Development Index, ahead of the OECD average but behind Germany, the Netherlands and Ireland. Its life expectancy, once above the EU average, has fallen slightly behind it.</p>
+<div class="pf-figs">
+<figure class="pf-fig">
+<p class="cap"><b>Figure 1.1</b> Human Development Index, 2025</p>
+<div class="hdi" id="hdi"></div>
+<figcaption class="src">Source: <a href="https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf">UNDP, Human Development Report 2026, Statistical Annex Table 1</a>. HDI combines life expectancy, schooling and income per head (0&ndash;1). &ldquo;Very high human development&rdquo; is the UNDP country group average.</figcaption>
+</figure>
+<figure class="pf-fig">
+<p class="cap"><b>Figure 1.2</b> Life expectancy at birth (years), UK vs regional averages, 2000&ndash;2023</p>
+<div class="lefig" id="lefig"><svg id="lesvg" role="img" aria-label="Line chart of life expectancy at birth, 2000 to 2023, for the UK, the EU, OECD members, Europe and Central Asia and the world"></svg></div>
+<p class="gap-cap">UK minus EU average <span>(years; above zero means the UK lives longer)</span></p>
+<div class="lefig" id="gapfig"><svg id="gapsvg" role="img" aria-label="Bar chart of the UK life expectancy gap with the EU average, 2000 to 2023, falling from plus 0.7 years to minus 0.2 years"></svg></div>
+<figcaption class="src">Source: <a href="https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=GB-EU-OE-Z7-1W">World Bank, World Development Indicators (SP.DYN.LE00.IN)</a>. Europe &amp; Central Asia is the World Bank region, which includes Western Europe.</figcaption>
+</figure>
+</div>
+<div class="pf-cols">
+<div>
+<p>In the UNDP&rsquo;s 2026 report, the UK&rsquo;s HDI of 0.948 (2025 data) places it 15th, up from 16th a year earlier. That is well above the OECD average of 0.920 and the world average of 0.764, and above France (0.924), Italy (0.921) and the United States (0.940), but below Germany (0.963), the Netherlands (0.960) and Ireland (0.956). The UK&rsquo;s HDI has grown more slowly than the OECD&rsquo;s since 2010, by 0.21% a year against 0.28%.</p>
+</div>
+<div>
+<p>Life expectancy at birth was 81.2 years in 2023, above the OECD (80.2), Europe and Central Asia (78.4) and world (73.3) averages but just below the EU (81.4). In 2000 the UK was 0.7 years ahead of the EU average. Its gains stalled after 2011: between 2011 and 2023 UK life expectancy rose by 0.3 years, against 1.3 years in the EU, so the gap had all but closed by 2019, and in 2023 the UK was 0.2 years behind.</p>
+</div>
+</div>
+
+<h3 id="relevance">Why this matters for UK trade</h3>
+<div class="stats stats4">
+<div class="stat"><strong>55%</strong><span>Services share of UK exports in 2024, up from 40% in 2004</span><a href="section-3.html#composition">Section 3</a></div>
+<div class="stat"><strong>2.5+</strong><span>Revealed comparative advantage in finance and insurance, the UK&rsquo;s standout sector</span><a href="section-4.html#uk-rca">Section 4</a></div>
+<div class="stat"><strong>47%</strong><span>EU-27 share of UK goods exports in 2024, down from 58% in 2004</span><a href="section-3.html#partners">Section 3</a></div>
+<div class="stat down"><strong>&minus;14%</strong><span>Goods export volumes to the EU, 2017&ndash;19 to 2023&ndash;25, against &minus;4% to the rest of the world</span><a href="section-8.html#eu-vs-row">Section 8</a></div>
+</div>
+<ul class="pf-list">
+<li><strong>A services economy.</strong> Rich, highly educated and capital-abundant, the UK exports services far more than goods, led by finance. The Trade and Cooperation Agreement covers services only lightly, so service exporters such as financial firms lost much of their single-market access, while goods trade bore the new border costs (Sections <a href="section-3.html">3</a>, <a href="section-4.html">4</a> and <a href="section-8.html">8</a>). About 82% of the value of UK exports is added at home, and its finance, IT and chemicals sectors sit upstream in global value chains (<a href="section-5.html">Section 5</a>).</li>
+<li><strong>Close to Europe, but outside it.</strong> Geography still makes the EU its largest market, but leaving the single market and customs union raised the cost of trading across the Channel. The <a href="#map">trade-cost map</a> above shows trade costs with EU partners rising more than twice as fast as with the rest of the world.</li>
+<li><strong>Open to capital.</strong> London&rsquo;s role as a financial centre makes the UK one of the world&rsquo;s largest recipients and sources of foreign direct investment (<a href="section-6.html">Section 6</a>).</li>
+<li><strong>An independent trade policy.</strong> Since 2021 the UK has set its own tariffs, lower on average than the EU&rsquo;s, and signed its own agreements, including joining the CPTPP (<a href="section-7.html">Section 7</a>).</li>
+</ul>
+
+<details class="data pf-sources"><summary>Sources for this profile</summary>
+<ul class="refs">
+<li>Office for National Statistics (2026). <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/bulletins/annualmidyearpopulationestimates/latest">Population estimates for the UK, England, Wales, Scotland and Northern Ireland: mid-2025</a>, released 1 October 2026.</li>
+<li>World Bank, World Development Indicators: <a href="https://data.worldbank.org/indicator/AG.SRF.TOTL.K2?locations=GB">surface area</a> (2023), <a href="https://data.worldbank.org/indicator/SP.POP.TOTL?locations=GB">population</a> (2015 and 2024), <a href="https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS?locations=GB">urban population</a> (2024), <a href="https://data.worldbank.org/indicator/SP.DYN.LE00.IN?locations=GB-EU-OE-Z7-1W">life expectancy at birth</a>, and GDP in current US dollars (2024 and 2025), with GDP per head for 2024 calculated from GDP and population. GDP rankings match <a href="section-2.html#output">Section 2</a>.</li>
+<li>UNDP (2026). Human Development Report 2026, Statistical Annex: <a href="https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Table.pdf">Table 1, Human Development Index</a> and <a href="https://hdr.undp.org/sites/default/files/2026_HDR/HDR26_Statistical_Annex_HDI_Trends_Table.pdf">Table 2, HDI trends</a>.</li>
+<li>GOV.UK (2026). <a href="https://www.gov.uk/government/speeches/andy-burnhams-first-speech-as-prime-minister-20-july-2026">Andy Burnham&rsquo;s first speech as Prime Minister, 20 July 2026</a>; Associated Press via PBS NewsHour (2026), <a href="https://pbs.org/newshour/world/why-britain-is-getting-a-new-prime-minister-without-a-general-election">&ldquo;Why Britain is getting a new prime minister without a general election&rdquo;</a>.</li>
+<li>Trade figures in the panel above are from Sections 3, 4 and 8 of this study.</li>
+</ul>
+</details>
+</div></section>
+
+<section class="band" id="sections"><div class="wrap">
+<h2>Sections</h2>
+<p class="sub">Each section is a short article with its own figures, tables and sources.</p>
+<div class="cards"><a class="card" href="section-2.html"><span class="num">Section 2<span class="pill done">Draft ready</span></span><h3>Macroeconomy, business climate and institutions</h3><p>GDP and growth, poverty and inequality, the business climate, governance and logistics, with global and European rankings.</p></a><a class="card" href="section-3.html"><span class="num">Section 3<span class="pill done">Draft ready</span></span><h3>Openness &amp; trade patterns</h3><p>How much the UK trades, what it trades and with whom, and whether the pattern fits a gravity model.</p></a><a class="card" href="section-4.html"><span class="num">Section 4<span class="pill done">Draft ready</span></span><h3>Comparative advantage and factor endowments</h3><p>Where the UK's revealed comparative advantage lies, against Germany, France and the Netherlands, and what endowments explain.</p></a><a class="card" href="section-5.html"><span class="num">Section 5<span class="pill done">Draft ready</span></span><h3>Global value chains and value added in trade</h3><p>How much of the value of UK exports is added at home, and where UK sectors sit in global value chains.</p></a><a class="card" href="section-6.html"><span class="num">Section 6<span class="pill done">Draft ready</span></span><h3>Foreign direct investment</h3><p>How much FDI flows into and out of the UK, where it comes from and goes to, and which sectors it favours.</p></a><a class="card" href="section-7.html"><span class="num">Section 7<span class="pill done">Draft ready</span></span><h3>Trade policy and major agreements</h3><p>The UK's own tariff schedule, its trade agreements, non-tariff measures and investment policy since leaving the EU.</p></a><a class="card" href="section-8.html"><span class="num">Section 8<span class="pill done">Draft ready</span></span><h3>Case study: Brexit and UK trade</h3><p>UK trade with the EU against the rest of the world before and after the Trade and Cooperation Agreement.</p></a></div>
+</div></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const hm=m=>m==null?'–':`${Math.floor(m/60)} h ${String(m%60).padStart(2,'0')} m`;
+const pct=v=>v==null?'–':`${v.toFixed(0)}%`;
+const pts=v=>v==null?'–':`${v>0?'+':v<0?'−':''}${Math.abs(v).toFixed(1)}`;
+const blues=t=>d3.interpolateBlues(.18+.8*t), oranges=t=>d3.interpolateOranges(.15+.8*t);
+const M={
+ t24:{label:'Trade cost 2024',lt:'τ 2024, tariff equivalent',get:r=>r.t24,br:[60,80,100,120,150,200],col:blues,f:v=>v+'%'},
+ t15:{label:'Trade cost 2015',lt:'τ 2015, tariff equivalent',get:r=>r.t15,br:[60,80,100,120,150,200],col:blues,f:v=>v+'%'},
+ chg:{label:'Change in trade cost',lt:'Change in τ, 2015–2024 (pts)',get:r=>r.t24!=null&&r.t15!=null?r.t24-r.t15:null,br:[-10,-5,0,5,10,15,20],col:t=>d3.interpolateRdBu(1-(.08+.84*t)),f:v=>(v>0?'+':'')+v},
+ min:{label:'Drive time',lt:'Drive time from London (hours)',get:r=>r.flag?null:r.min,br:[300,600,900,1200,1500,1800],col:oranges,f:v=>v/60+' h'},
+ dist:{label:'Distance',lt:'Distance from the UK (km)',get:r=>r.dist,br:[500,1000,2000,4000,8000,12000],col:oranges,f:v=>d3.format(',')(v)}
+};
+let metric='t24',view='europe',sel=null,hov=null,rows=[],byId=new Map(),byIso=new Map(),feats=[],svg,g,zoom,proj,path;
+const box=document.getElementById('mapbox');
+const color=(m,v)=>{if(v==null)return null;const b=M[m].br,i=d3.bisectRight(b,v);return M[m].col(i/b.length)};
+
+function legend(){
+ const m=M[metric],b=m.br,n=b.length+1;let h=`<span class="lt">${esc(m.lt)}</span>`;
+ for(let i=0;i<n;i++)h+=`<span class="tk"><i style="background:${M[metric].col(i/(n-1)*(b.length/b.length))}"></i><span>${i==0?'&lt; '+esc(m.f(b[0])):i==n-1?'≥ '+esc(m.f(b[n-2])):esc(m.f(b[i-1]))}</span></span>`;
+ h+=`<span class="tk" style="margin-left:10px"><i style="background:color-mix(in srgb,${css('--soft')} 22%,${css('--bg')})"></i><span>No data</span></span>`;
+ document.getElementById('legend').innerHTML=h;
+}
+function info(){
+ const el=document.getElementById('info'),r=sel||hov;
+ if(!r){el.innerHTML='<p class="hint">Hover over or tap a country. Click to pin it; click again to unpin.</p>';return}
+ const c=M.chg.get(r);
+ el.innerHTML=`<h3>${esc(r.name)}</h3><p class="eu">${r.eu?'EU member':'Not an EU member'}${r.capital?' · capital: '+esc(r.capital):''}${sel?' · pinned':''}</p><dl>
+ <dt>τ 2015</dt><dd>${pct(r.t15)}</dd><dt>τ 2024</dt><dd>${pct(r.t24)}</dd><dt>Change</dt><dd>${pts(c)} pts</dd>
+ <dt>UK exports 2024</dt><dd>${r.x24!=null?'$'+r.x24.toFixed(1)+'bn':'–'}</dd><dt>UK imports 2024</dt><dd>${r.m24!=null?'$'+r.m24.toFixed(1)+'bn':'–'}</dd>
+ <dt>Distance</dt><dd>${r.dist!=null?d3.format(',')(r.dist)+' km':'–'}</dd><dt>Drive time</dt><dd>${hm(r.min)}</dd><dt>Road distance</dt><dd>${r.roadkm!=null?d3.format(',')(r.roadkm)+' km':'–'}</dd></dl>
+ ${r.flag?`<p class="flag">Drive time: ${esc(r.flag)}</p>`:''}`;
+}
+function paint(){
+ g.selectAll('path.cty').attr('fill',d=>{const r=byId.get(d.id);if(d.id==='826')return css('--ink');return r?color(metric,M[metric].get(r)):null}).classed('nodata',d=>{const r=byId.get(d.id);return d.id!=='826'&&(!r||M[metric].get(r)==null)}).classed('hl',d=>{const r=byId.get(d.id);return r&&(r===sel||r===hov)});
+ const caps=rows.filter(r=>r.lat!=null);
+ g.selectAll('circle.cap').data(metric==='min'?caps:[],d=>d.iso3).join('circle').attr('class','cap').attr('r',3).attr('fill',d=>d.min!=null&&!d.flag?css('--ink'):'none').attr('stroke',css('--ink')).attr('cx',d=>proj([d.lon,d.lat])[0]).attr('cy',d=>proj([d.lon,d.lat])[1]);
+ scatter();info();
+}
+function draw(){
+ const W=box.clientWidth,H=Math.round(W*(view==='europe'?.78:.52));
+ box.querySelector('svg')?.remove();
+ svg=d3.select(box).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('role','img').attr('aria-label','Map of UK trade costs by partner');
+ if(view==='europe'){proj=d3.geoAzimuthalEqualArea().rotate([-12,-52]);proj.fitExtent([[8,8],[W-8,H-8]],{type:'MultiPoint',coordinates:[[-11,35],[34,35],[-10,64],[32,66],[25,71]]})}
+ else{proj=d3.geoNaturalEarth1().fitExtent([[4,4],[W-4,H-4]],{type:'Sphere'})}
+ path=d3.geoPath(proj);g=svg.append('g');
+ g.selectAll('path.cty').data(feats).join('path').attr('class','cty').attr('d',path)
+  .on('pointerenter',(e,d)=>{const r=byId.get(d.id);if(r){hov=r;paint()}})
+  .on('pointerleave',()=>{hov=null;paint()})
+  .on('click',(e,d)=>{const r=byId.get(d.id);sel=r&&sel!==r?r:null;paint()});
+ zoom=d3.zoom().scaleExtent([1,10]).translateExtent([[0,0],[W,H]]).on('zoom',e=>g.attr('transform',e.transform));svg.call(zoom);
+ const uk=proj([-1.5,52.8]);svg.append('text').attr('x',uk[0]).attr('y',uk[1]).attr('text-anchor','middle').attr('font-size',11).attr('font-family','Inter,sans-serif').attr('fill',css('--bg')).attr('pointer-events','none').text(view==='europe'?'UK':'');
+ paint();
+}
+function scatter(){
+ const s=d3.select('#scatter'),W=360,H=260,m={l:40,r:10,t:10,b:30};s.selectAll('*').remove();
+ const yk=metric==='t15'?'t15':metric==='chg'?'chg':'t24',yget=yk==='chg'?M.chg.get:r=>r[yk];
+ document.getElementById('sc-title').textContent=(yk==='chg'?'Change in trade cost':yk==='t15'?'Trade cost 2015':'Trade cost 2024')+' vs driving time from London';
+ const d=rows.filter(r=>r.min!=null&&!r.flag&&yget(r)!=null);
+ const x=d3.scaleLinear().domain([0,d3.max(d,r=>r.min/60)*1.05]).nice().range([m.l,W-m.r]);
+ const y=d3.scaleLinear().domain(d3.extent(d,yget)).nice().range([H-m.b,m.t]);
+ s.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).ticks(6).tickSize(-(H-m.t-m.b))).call(a=>{a.select('.domain').remove();a.selectAll('line').attr('stroke',css('--rule'))});
+ s.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W-m.l-m.r))).call(a=>{a.select('.domain').remove();a.selectAll('line').attr('stroke',css('--rule'))});
+ s.append('text').attr('x',W-m.r).attr('y',H-2).attr('text-anchor','end').text('hours by road');
+ s.append('text').attr('x',m.l+4).attr('y',m.t+10).text(yk==='chg'?'pts':'τ, %');
+ s.selectAll('circle').data(d,r=>r.iso3).join('circle').attr('class',r=>'dot'+(r===sel||r===hov?' hl':'')).attr('r',r=>r===sel||r===hov?6:4.5)
+  .attr('cx',r=>x(r.min/60)).attr('cy',r=>y(yget(r))).attr('fill',r=>r.eu?css('--accent'):css('--soft')).attr('fill-opacity',r=>r.eu?.9:.6)
+  .on('pointerenter',(e,r)=>{hov=r;paint()}).on('pointerleave',()=>{hov=null;paint()}).on('click',(e,r)=>{sel=sel===r?null:r;paint()});
+ const L=new Set(['DEU','NLD','IRL','POL','NOR','CHE','PRT','GRC']);
+ s.selectAll('text.lab').data(d.filter(r=>L.has(r.iso3)||r===sel||r===hov)).join('text').attr('class','lab').attr('x',r=>x(r.min/60)+6).attr('y',r=>y(yget(r))+4).text(r=>r.iso3);
+}
+function table(k='tr',dir=-1){
+ const tb=document.querySelector('#tbl tbody');
+ const val=r=>k==='chg'?M.chg.get(r):k==='tr'?(r.x24??0)+(r.m24??0):r[k];
+ const d=[...rows].sort((a,b)=>{const A=val(a),B=val(b);if(A==null)return 1;if(B==null)return -1;return (A>B?1:A<B?-1:0)*dir});
+ tb.innerHTML=d.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.eu?'Yes':''}</td><td class="n">${pct(r.t15)}</td><td class="n">${pct(r.t24)}</td><td class="n">${pts(M.chg.get(r))}</td><td class="n">${r.flag&&r.min!=null?'('+hm(r.min)+')':hm(r.min)}</td><td class="n">${r.dist!=null?d3.format(',')(r.dist):'–'}</td><td class="n">${r.x24!=null?((r.x24??0)+(r.m24??0)).toFixed(1):'–'}</td></tr>`).join('');
+}
+let sk='tr',sd=-1;
+document.querySelectorAll('#tbl th').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;sd=k===sk?-sd:(k==='name'?1:-1);sk=k;table(sk,sd)}));
+document.getElementById('metric').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;metric=b.dataset.m;document.querySelectorAll('#metric button').forEach(x=>x.setAttribute('aria-pressed',x===b));legend();paint()});
+document.getElementById('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;document.querySelectorAll('#view button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+document.getElementById('reset').addEventListener('click',()=>svg&&svg.transition().duration(300).call(zoom.transform,d3.zoomIdentity));
+async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(u+' '+r.status);return r.json()}
+Promise.all([getJSON('data/trade_cost_map.json'),getJSON('data/countries-50m.json')]).then(([D,T])=>{
+ rows=D.rows.filter(r=>r.name);rows.forEach(r=>{if(r.id)byId.set(r.id,r);byIso.set(r.iso3,r)});
+ feats=topojson.feature(T,T.objects.countries).features.filter(f=>f.id!=='010');
+ document.getElementById('loading').remove();legend();draw();table(sk,sd);
+ let w=box.clientWidth;const ro=new ResizeObserver(()=>{if(Math.abs(box.clientWidth-w)>40){w=box.clientWidth;draw()}});ro.observe(box);
+ window.addEventListener('themechange',()=>{legend();draw()});
+}).catch(err=>{const l=document.getElementById('loading');if(l)l.textContent='The map data could not be loaded ('+err.message+').'});
+}
+</script>
+
+<script>
+{
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const HDI=[["Germany",.963],["Netherlands",.960],["Ireland",.956],["United Kingdom",.948,1],["United States",.940],["France",.924],["Italy",.921],["OECD average",.920,2],["Very high human development",.868,2],["World",.764,2]];
+const LE={years:[2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023],
+series:[
+{k:"United Kingdom",uk:1,v:[77.74,77.99,78.14,78.45,78.75,79.05,79.25,79.45,79.60,80.05,80.40,80.95,80.90,81.00,81.30,80.96,81.16,81.26,81.26,81.37,80.33,80.65,81.01,81.24]},
+{k:"EU",v:[77.08,77.43,77.53,77.59,78.12,78.28,78.67,78.91,79.13,79.36,79.64,80.14,80.17,80.47,80.88,80.57,80.95,80.93,81.03,81.32,80.44,80.31,80.71,81.42]},
+{k:"OECD",v:[76.82,77.12,77.28,77.43,77.83,77.95,78.25,78.47,78.61,78.87,79.05,79.27,79.43,79.62,79.88,79.76,79.89,79.93,80.03,80.24,78.96,78.59,79.52,80.16]},
+{k:"Europe & Central Asia",v:[73.11,73.36,73.45,73.56,73.99,74.15,74.64,75.01,75.30,75.69,76.00,76.48,76.68,77.03,77.35,77.33,77.68,77.90,78.03,78.30,77.18,76.73,77.83,78.39]},
+{k:"World",v:[67.65,67.95,68.23,68.52,68.77,69.11,69.47,69.80,70.00,70.38,70.68,70.97,71.26,71.53,71.78,71.97,72.19,72.37,72.64,72.87,72.18,71.22,72.97,73.33]}]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function hdi(){
+ const el=document.getElementById('hdi');if(!el)return;
+ const lo=.74,hi=.98,p=v=>((v-lo)/(hi-lo)*100).toFixed(1);
+ el.innerHTML=HDI.map(([n,v,t])=>`<div class="hrow${t===1?' uk':t===2?' agg':''}"><span class="hn">${esc(n)}</span><span class="ht"><i style="left:${p(v)}%"></i></span><span class="hv">${v.toFixed(3)}</span></div>`).join('')
+ +`<div class="hrow axis"><span class="hn"></span><span class="ht">${[.75,.80,.85,.90,.95].map(v=>`<b style="left:${p(v)}%">${v.toFixed(2)}</b>`).join('')}</span><span class="hv"></span></div>`;
+}
+function le(){
+ const box=document.getElementById('lefig'),s=d3.select('#lesvg');if(!box||!window.d3)return;
+ const W=box.clientWidth,H=Math.max(260,Math.min(340,W*.62)),narrow=W<460,m={l:34,r:narrow?92:132,t:12,b:26};
+ s.attr('viewBox',`0 0 ${W} ${H}`).attr('width',W).attr('height',H);s.selectAll('*').remove();
+ const x=d3.scaleLinear().domain([2000,2023]).range([m.l,W-m.r]),y=d3.scaleLinear().domain([66,83]).range([H-m.b,m.t]);
+ const grid=css('--rule'),soft=css('--soft'),ink=css('--ink'),acc=css('--accent'),bg=css('--bg');
+ s.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickValues(narrow?[2000,2010,2020]:[2000,2005,2010,2015,2020]).tickFormat(d3.format('d')).tickSize(0).tickPadding(8)).call(a=>{a.select('.domain').attr('stroke',grid);a.selectAll('text').attr('fill',soft)});
+ s.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([68,72,76,80]).tickSize(-(W-m.l-m.r)).tickPadding(6)).call(a=>{a.select('.domain').remove();a.selectAll('line').attr('stroke',grid);a.selectAll('text').attr('fill',soft)});
+ const line=d3.line().x((d,i)=>x(LE.years[i])).y(d=>y(d));
+ const cols={"EU":css('--red'),"OECD":soft,"Europe & Central Asia":soft,"World":soft};
+ const order=[...LE.series].sort((a,b)=>(a.uk||0)-(b.uk||0));
+ order.forEach(sr=>s.append('path').attr('d',line(sr.v)).attr('fill','none').attr('stroke',sr.uk?acc:cols[sr.k]).attr('stroke-width',sr.uk?3:sr.k==='EU'?2:1.4).attr('stroke-dasharray',sr.k==='OECD'?'5 3':sr.k==='Europe & Central Asia'?'2 3':null));
+ const ends=LE.series.map(sr=>({k:sr.k,uk:sr.uk,v:sr.v[sr.v.length-1],y:y(sr.v[sr.v.length-1])})).sort((a,b)=>a.y-b.y);
+ for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<14)ends[i].y=ends[i-1].y+14;
+ ends.forEach(e=>s.append('text').attr('x',W-m.r+6).attr('y',e.y+4).attr('fill',e.uk?acc:e.k==='EU'?css('--red'):soft).attr('font-weight',e.uk||e.k==='EU'?600:400).attr('font-size',12).attr('paint-order','stroke').attr('stroke',bg).attr('stroke-width',3).text(`${e.k==='Europe & Central Asia'?(narrow?'Eur. & C. Asia':'Europe & C. Asia'):e.k} ${e.v.toFixed(1)}`));
+ const xa=x(2011);s.append('line').attr('x1',xa).attr('x2',xa).attr('y1',y(82.4)).attr('y2',y(81.2)).attr('stroke',ink).attr('stroke-width',1);
+ s.append('text').attr('x',xa).attr('y',y(82.6)).attr('font-size',12).attr('fill',ink).attr('text-anchor','middle').attr('paint-order','stroke').attr('stroke',bg).attr('stroke-width',3).text('UK gains stall after 2011');
+}
+function gap(){
+ const box=document.getElementById('gapfig'),s=d3.select('#gapsvg');if(!box||!window.d3)return;
+ const W=box.clientWidth,narrow=W<460,H=120,m={l:34,r:narrow?92:132,t:8,b:22};
+ s.attr('viewBox',`0 0 ${W} ${H}`).attr('width',W).attr('height',H);s.selectAll('*').remove();
+ const uk=LE.series[0].v,eu=LE.series[1].v,d=uk.map((v,i)=>({y:LE.years[i],g:v-eu[i]}));
+ const x=d3.scaleBand().domain(LE.years).range([m.l,W-m.r]).padding(.2),y=d3.scaleLinear().domain([-0.4,1.0]).range([H-m.b,m.t]);
+ const soft=css('--soft'),grid=css('--rule');
+ s.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([-0.4,0,0.4,0.8]).tickFormat(v=>(v>0?'+':v<0?'\u2212':'')+Math.abs(v).toFixed(1)).tickSize(-(W-m.l-m.r)).tickPadding(6)).call(a=>{a.select('.domain').remove();a.selectAll('line').attr('stroke',grid);a.selectAll('text').attr('fill',soft)});
+ s.selectAll('rect').data(d).join('rect').attr('x',r=>x(r.y)).attr('width',x.bandwidth()).attr('y',r=>y(Math.max(0,r.g))).attr('height',r=>Math.abs(y(r.g)-y(0))).attr('fill',r=>r.g>=0?css('--accent'):css('--red'));
+ s.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(0)).attr('y2',y(0)).attr('stroke',css('--ink'));
+ s.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickValues(narrow?[2000,2010,2020]:[2000,2005,2010,2015,2020]).tickSize(0).tickPadding(6)).call(a=>{a.select('.domain').remove();a.selectAll('text').attr('fill',soft)});
+ const last=d[d.length-1];s.append('text').attr('x',W-m.r+6).attr('y',y(last.g)+4).attr('font-size',12).attr('font-weight',600).attr('fill',css('--red')).text(`2023: \u2212${Math.abs(last.g).toFixed(1)}`);
+}
+hdi();le();gap();
+let lw=document.getElementById('lefig')?.clientWidth||0;
+const ro2=new ResizeObserver(()=>{const w=document.getElementById('lefig').clientWidth;if(Math.abs(w-lw)>20){lw=w;le();gap()}});
+const lf=document.getElementById('lefig');if(lf)ro2.observe(lf);
+window.addEventListener('themechange',()=>{le();gap()});
+}
+</script>
+<script>
+{
+const root=document.documentElement,btn=document.getElementById('theme-toggle'),mq=matchMedia('(prefers-color-scheme: dark)');
+const cur=()=>root.getAttribute('data-theme')||(mq.matches?'dark':'light');
+const sync=()=>{const d=cur()==='dark';btn.setAttribute('aria-pressed',d);btn.querySelector(".tlab").textContent=d?'Light mode':'Dark mode';btn.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')};
+btn.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('uk-theme',n)}catch(e){}sync();window.dispatchEvent(new Event('themechange'))});
+mq.addEventListener?.('change',()=>{if(!root.getAttribute('data-theme')){sync();window.dispatchEvent(new Event('themechange'))}});
+sync();
+try{const c=document.querySelector('nav.sections [aria-current]');if(c)c.parentNode.parentNode.scrollLeft=c.offsetLeft-16}catch(e){}
+}
+</script>
+<footer><div class="wrap">
+<span>The United Kingdom in World Trade. A team country study for an international economics course.</span>
+<span>Figures and tables are the authors' own, built from the public sources cited under each exhibit.</span>
+</div></footer>
+</body>
+</html>
